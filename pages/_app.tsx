@@ -34,6 +34,7 @@ import { getInitialOrchestratorConfig } from '@/configuration';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
 import '../font/inter.css';
+import '../styles/customtokens.css';
 
 type AppOwnProps = { orchestratorConfig: OrchestratorConfig };
 
