@@ -1,0 +1,28 @@
+/*
+ * Your overrides of the library's design tokens (--wfo-*).
+ *
+ * - Set only the tokens you want to change. All other tokens keep the library values.
+ * - Use the same selectors as the library (see src/tokens/generated/tokens.css in the package).
+ *   Set a dark value in both dark blocks below.
+ * - This file must be imported after the library, in pages/_app.tsx, so that it wins.
+ * - Contrast is your own check: WCAG 2.2 AA, 4.5:1 for text.
+ *
+ * See the guide "Customize design tokens" in the library docs.
+ */
+
+:root {
+  /* Change this value to change the primary button. */
+  --wfo-color-action-primary-background: #0b64dd;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-wfo-color-mode='light']) {
+    /* Change this value to change the primary button in dark mode. */
+    --wfo-color-action-primary-background: #61a2ff;
+  }
+}
+
+:root[data-wfo-color-mode='dark'] {
+  /* Change this value to change the primary button in dark mode. */
+  --wfo-color-action-primary-background: #61a2ff;
+}

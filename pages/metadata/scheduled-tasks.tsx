@@ -3,12 +3,12 @@ import React from 'react';
 import {
     PolicyResource,
     WfoPolicyRenderPageFallback,
-    WfoScheduledTasksPage,
+    WfoSchedulesPage,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 export const ScheduledTasksPage = () => (
     <WfoPolicyRenderPageFallback resource={PolicyResource.NAVIGATION_METADATA}>
-        <WfoScheduledTasksPage />
+        <WfoSchedulesPage />
     </WfoPolicyRenderPageFallback>
 );
 
