@@ -1,4 +1,5 @@
 ## Updating library version in pnpm-lock.yaml.
+
 When a new version of the component library packages is published to npm, a webhook is called that triggers a workflow that updates the packages and
 opens a pull request in this repo. This way they should stay aligned. In some cases the component library needs an accompanying change in this
 repository to build correctly. In that case the workflow checks faisl and a manual fix is needed.
@@ -12,7 +13,7 @@ pnpm update --no-save @orchestrator-ui/orchestrator-ui-components
 ## Upgrading an app based on this example from 8.x to 10.x
 
 Doing a fresh install from this example should work without problems. If you have created your own app based on this example and want to upgrade
-that to the latest version of the component library additional steps are needed. 
+that to the latest version of the component library additional steps are needed.
 
 Version 10 of `@orchestrator-ui/orchestrator-ui-components` requires `@elastic/eui@^122.1.0` and `next@^16`. Apps based on an older
 version of this example pin `@elastic/eui` to `^113.0.0`, so `npm update @orchestrator-ui/orchestrator-ui-components` fails with an
