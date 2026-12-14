@@ -1,5 +1,80 @@
 # Breaking Changes
 
+## orchestrator-ui-components 13.x
+
+Upgrading from `@orchestrator-ui/orchestrator-ui-components` 12.x to 13.x requires changes in apps based on this example. See
+[update-instructions.md](update-instructions.md) for the upgrade steps.
+
+Required versions:
+
+| Package / tool    | Old   | New      |
+| ----------------- | ----- | -------- |
+| orchestrator-core | 5.6.0 | >= 5.7.0 |
+
+The required versions of Node.js, `@elastic/eui`, `next` and `next-intl` are the same as for 12.3.
+
+Changes that require a change in your own code:
+
+- **Schedules moved to the main menu (13.0):** Schedules is a main menu item below Tasks, at `/schedules` and
+  `/schedules/new`. It is no longer part of Metadata. This example has the new pages in `pages/schedules`. Move your page
+  files in the same way:
+
+    | Old                                     | New                         | Component             |
+    | --------------------------------------- | --------------------------- | --------------------- |
+    | `pages/metadata/scheduled-tasks.tsx`    | `pages/schedules/index.tsx` | `WfoSchedulesPage`    |
+    | `pages/metadata/schedule-task-form.tsx` | `pages/schedules/new.tsx`   | `WfoScheduleFormPage` |
+
+    The old URLs `/metadata/scheduled-tasks` and `/metadata/schedule-task-form` show "page not found".
+
+- **Renamed and removed exports for schedules (13.0):**
+
+    | Old                                    | New                   |
+    | -------------------------------------- | --------------------- |
+    | `WfoScheduledTasksPage`                | `WfoSchedulesPage`    |
+    | `WfoScheduleTaskFormPage`              | `WfoScheduleFormPage` |
+    | `PATH_METADATA_SCHEDULED_TASKS`        | `PATH_SCHEDULES`      |
+    | `PATH_METADATA_ADD_SCHEDULE_TASK_FORM` | `PATH_SCHEDULES_NEW`  |
+
+- **New permission (13.0):** `PolicyResource.NAVIGATION_SCHEDULES` (`/orchestrator/schedules/`) controls the Schedules menu
+  item. Your policy must allow this resource, otherwise the menu item is hidden. The schedules pages of this example are
+  wrapped in `WfoPolicyRenderPageFallback` with this resource instead of `PolicyResource.NAVIGATION_METADATA`.
+- **`WfoSubscriptionsListPage` (13.0):** the `getTableColumnConfig` prop is renamed to `overrideDefaultTableColumns`, the same
+  name as on `WfoWorkflowsListPage` and `WfoTasksListPage`.
+- **Workflows and tasks list column keys (13.0):** the columns `productName`, `tag`, `customer` and `customerAbbreviation` of
+  `ProcessListItem` are now `product.name`, `product.tag`, `customer.fullname` and `customer.shortcode`. This changes the
+  column configuration that `overrideDefaultTableColumns` receives, which now has the type
+  `WfoStructuredSearchTableColumnConfig<ProcessListItem>`. Columns that users have hidden reappear once.
+- **`WfoProcessesList` (13.0):** it takes `isTask` and `statuses` instead of `alwaysOnFilters`, `defaultHiddenColumns`,
+  `dataDisplayParams` and `setDataDisplayParam`. The tabs in `defaultWorkflowsListTabs` and `defaultTasksListTabs` have a list
+  of `statuses` instead of `alwaysOnFilters`.
+- **Removed list queries (13.0):** `useGetProductsQuery`, `useGetProductBlocksQuery`, `useGetResourceTypesQuery`,
+  `useGetWorkflowsQuery`, `useGetTasksQuery`, `useGetProcessListQuery`, `useGetScheduledTasksQuery` and their `useLazy...`
+  variants are removed. Use the `...ListSearch` hooks instead, e.g. `useGetProductListSearchQuery`,
+  `useGetProcessListSearchQuery` and `useGetScheduledTasksSearchQuery`. The query documents and response types that went with
+  them are removed as well, e.g. `processListQuery` and `ProcessListResponse`.
+- **Removed exports for CSV exports (13.0):** `useSearchExport`, `useSearchExportMutation`, `SearchExportPayload`,
+  `getSearchExportTruncation`, `useProductListExport`, `useProductBlockListExport`, `useResourceTypeListExport`,
+  `useWorkflowDefinitionsListExport` and the process list mappers such as `graphQlProcessFilterMapper` and
+  `mapGraphQlProcessListResultToProcessListItems`. Use `useTableCsvExport` instead.
+- **Other removed exports (13.0):** `useGetWorkflowNameById`, `tasksApi` and the `ProcessListExportItem` type.
+- **Custom `startProcess` endpoint (12.3.1):** apps that replace the `startProcess` endpoint with
+  `orchestratorApi.injectEndpoints({ ..., overrideExisting: true })` do not get the check of the workflow name. Build the path
+  with the exported `toPathSegment()` helper: ``url: `processes/${toPathSegment(workflowName)}` ``. See
+  [GHSA-73v9-4jrx-p5r2](https://github.com/workfloworchestrator/orchestrator-ui-library/security/advisories/GHSA-73v9-4jrx-p5r2).
+
+Changes in behaviour:
+
+- **Workflows, tasks and schedules lists (13.0):** these lists use the GraphQL search with the structured search table, like
+  the subscriptions list. They get the search bar, the filter builder and pagination, with the search in the URL. This is the
+  reason orchestrator-core 5.7.0 is required.
+- **CSV exports (13.0):** the exports of the structured search tables run the committed search in pages of 100, up to 1000
+  rows. The CSV contains the visible columns of the table only.
+- **Bulk actions (13.0):** the workflows and tasks lists have the process actions in the row menu, and the active tasks list
+  has a "Retry selected" button.
+- **Translations (13.0):** `main.metadataScheduledTasks` is now `main.schedules` and `metadata.scheduledTasks.*` is now
+  `schedules.*`. `metadata.tabs.scheduledTasks` is removed. 70 keys are new: add them if you maintain a complete locale of
+  your own.
+
 ## orchestrator-ui-components 12.x
 
 Upgrading from `@orchestrator-ui/orchestrator-ui-components` 11.x to 12.x requires changes in apps based on this example. See

@@ -148,3 +148,59 @@ are the same as for version 11. If your app is still on 10.x, follow the steps a
 
     Then check against your backend: the subscriptions list and the metadata pages (searching, filtering, paging and
     exporting), and what happens when the access token expires.
+
+## Upgrading an app based on this example from 12.x to 13.x
+
+Version 13 of `@orchestrator-ui/orchestrator-ui-components` has the same peer dependencies as version 12.3, so no other
+packages need to be updated. It requires orchestrator-core 5.7.0 or higher. If your app is still on 11.x, follow the steps
+above first. See [breaking-changes.md](breaking-changes.md) for the full list of changes.
+
+1. Upgrade your backend to orchestrator-core 5.7.0 or higher.
+
+2. Install the component library with an explicit version:
+
+    ```bash
+    npm install @orchestrator-ui/orchestrator-ui-components@^13.0.0
+    ```
+
+    With pnpm use `pnpm add @orchestrator-ui/orchestrator-ui-components@^13.0.0`.
+
+3. Move the schedules pages to `pages/schedules`, where this example has them:
+
+    ```bash
+    mkdir pages/schedules
+    git mv pages/metadata/scheduled-tasks.tsx pages/schedules/index.tsx
+    git mv pages/metadata/schedule-task-form.tsx pages/schedules/new.tsx
+    ```
+
+    If you did not change these pages, copy `pages/schedules/index.tsx` and `pages/schedules/new.tsx` from this example
+    instead. Otherwise apply these changes to the moved files:
+
+    - In `pages/schedules/index.tsx` replace `WfoScheduledTasksPage` with `WfoSchedulesPage`.
+    - In `pages/schedules/new.tsx` replace `WfoScheduleTaskFormPage` with `WfoScheduleFormPage`.
+    - In both files use `PolicyResource.NAVIGATION_SCHEDULES` instead of `PolicyResource.NAVIGATION_METADATA`.
+
+4. Allow the resource `/orchestrator/schedules/` in your policy. Without it the Schedules menu item is hidden.
+
+5. Apply the other code changes:
+
+    - Rename the `getTableColumnConfig` prop of `WfoSubscriptionsListPage` to `overrideDefaultTableColumns`.
+    - If you pass `overrideDefaultTableColumns` to `WfoWorkflowsListPage` or `WfoTasksListPage`, rename the columns
+      `productName`, `tag`, `customer` and `customerAbbreviation` to `product.name`, `product.tag`, `customer.fullname` and
+      `customer.shortcode`.
+    - Replace links to `/metadata/scheduled-tasks` and `/metadata/schedule-task-form`, and the constants
+      `PATH_METADATA_SCHEDULED_TASKS` and `PATH_METADATA_ADD_SCHEDULE_TASK_FORM`, with `PATH_SCHEDULES` and
+      `PATH_SCHEDULES_NEW`.
+    - If you replace the `startProcess` endpoint, build its path with `toPathSegment(workflowName)`.
+    - If you override translations, move `main.metadataScheduledTasks` to `main.schedules` and `metadata.scheduledTasks.*` to
+      `schedules.*`.
+
+6. Verify:
+
+    ```bash
+    npm run tsc && npm run lint && npm run prettier && npm run test && npm run build
+    ```
+
+    Type errors at this point usually come from your own code using removed queries or exports; see
+    [breaking-changes.md](breaking-changes.md). Then check against your backend: the Schedules menu item and pages, and the
+    workflows and tasks lists (searching, filtering, paging and exporting).
