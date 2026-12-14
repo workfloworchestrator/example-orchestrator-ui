@@ -1,5 +1,37 @@
 # Breaking Changes
 
+## Schedules moved to the main menu (orchestrator-ui-components major release)
+
+Schedules is now a main menu item below Tasks, at `/schedules` and `/schedules/new`. It is no longer part of Metadata.
+
+Move the page files:
+
+| Old                                     | New                         | Component             |
+| --------------------------------------- | --------------------------- | --------------------- |
+| `pages/metadata/scheduled-tasks.tsx`    | `pages/schedules/index.tsx` | `WfoSchedulesPage`    |
+| `pages/metadata/schedule-task-form.tsx` | `pages/schedules/new.tsx`   | `WfoScheduleFormPage` |
+
+Renamed and removed exports:
+
+| Old                                    | New                   |
+| -------------------------------------- | --------------------- |
+| `WfoScheduledTasksPage`                | `WfoSchedulesPage`    |
+| `WfoScheduleTaskFormPage`              | `WfoScheduleFormPage` |
+| `PATH_METADATA_SCHEDULED_TASKS`        | `PATH_SCHEDULES`      |
+| `PATH_METADATA_ADD_SCHEDULE_TASK_FORM` | `PATH_SCHEDULES_NEW`  |
+
+New permission: wrap both pages in `WfoPolicyRenderPageFallback` with `PolicyResource.NAVIGATION_SCHEDULES` (`/orchestrator/schedules/`). Your policy must allow this resource, otherwise the menu item is hidden.
+
+Translation keys moved (only relevant if you override them):
+
+| Old                            | New                                        |
+| ------------------------------ | ------------------------------------------ |
+| `main.metadataScheduledTasks`  | `main.schedules`                           |
+| `metadata.scheduledTasks.*`    | `schedules.*` (plus new `schedules.title`) |
+| `metadata.tabs.scheduledTasks` | removed                                    |
+
+The old URLs `/metadata/scheduled-tasks` and `/metadata/schedule-task-form` show "page not found".
+
 ## orchestrator-ui-components 10.x (EUI 122, Next.js 16)
 
 Upgrading from `@orchestrator-ui/orchestrator-ui-components` 8.x to 10.x requires changes in apps based on this example. See
@@ -35,8 +67,6 @@ Changes that can affect your own code:
 - **Workflow user guides (9.0.1):** require orchestrator-core >= 5.5.0.
 - **Theme (10.1):** the theme toggle now has an automatic mode that follows the OS. Saved light/dark choices are reset to auto.
 - **HTTP 403 (10.1):** a 403 from the REST API no longer signs the user out; only a 401 does.
-
-## Commit: edec88ccce4ac168d7e23c29477ee42748d20778 (Tue Jun 4 16:09:42 2024 +0200)
 
 Renaming environment variables:
 
