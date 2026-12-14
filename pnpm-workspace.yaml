@@ -18,6 +18,9 @@ allowBuilds:
   '@swc/core': true
   unrs-resolver: true
 
+# Our own packages are published by workfloworchestrator/orchestrator-ui-library,
+# which triggers the update-orchestrator-npm-packages workflow right after a
+# release. Without this exclusion pnpm's default minimumReleaseAge (1 day)
+# silently skips the just-published version.
 minimumReleaseAgeExclude:
-  - '@orchestrator-ui/orchestrator-agent-chat@0.2.2'
-  - '@orchestrator-ui/orchestrator-ui-components@12.1.0'
+  - '@orchestrator-ui/*'
