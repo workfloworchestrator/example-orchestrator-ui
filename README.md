@@ -313,7 +313,7 @@ If there is a new version of `@orchestrator-ui/orchestrator-ui-components` updat
 new features and fixes automatically in most cases.
 
 ```sh
-pnpm update @orchestrator-ui/orchestrator-ui-components
+pnpm update --latest @orchestrator-ui/orchestrator-ui-components
 ```
 
 See [`update-instructions.md`](./update-instructions.md) for the full
