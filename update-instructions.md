@@ -108,3 +108,43 @@ for the full list of changes.
     Type errors at this point usually come from your own code using removed exports; see
     [breaking-changes.md](breaking-changes.md). Then check the subscriptions list against your backend: searching, filtering,
     paging and exporting.
+
+## Upgrading an app based on this example from 11.x to 12.x
+
+Version 12 of `@orchestrator-ui/orchestrator-ui-components` requires `next@^16.4.5` since 12.3. The other peer dependencies
+are the same as for version 11. If your app is still on 10.x, follow the steps above first. See
+[breaking-changes.md](breaking-changes.md) for the full list of changes.
+
+1. Install the component library with an explicit version and update Next.js:
+
+    ```bash
+    npm install @orchestrator-ui/orchestrator-ui-components@^12.3.1 next@^16.4.5
+    ```
+
+    With pnpm use `pnpm add @orchestrator-ui/orchestrator-ui-components@^12.3.1 next@^16.4.5`. This example itself now uses
+    pnpm, but your app does not have to switch.
+
+2. Apply the code changes:
+
+    - If you use `WfoStructuredSearchTable` or `WfoFilterBuilder` in your own pages, add the `entityKind` prop, e.g.
+      `entityKind={EntityKind.SUBSCRIPTION}`.
+    - If your code uses the subscriptions list columns `productName`, `tag`, `customerFullname` or `customerShortcode`,
+      rename them to `product.name`, `product.tag`, `customer.fullname` and `customer.shortcode`.
+    - Optional: to show the toggle for the new (beta) workflow layouts, read `SHOW_BETA_WORKFLOW_LAYOUT_TOGGLE` in
+      `configuration/configuration.ts` and set `showBetaWorkflowLayoutToggle` in the `OrchestratorConfig`, as this example
+      does.
+
+3. Check `pages/api/auth/[...nextauth].ts`:
+
+    - The session should contain `accessTokenExpiresAt` in seconds since epoch, as in this example. Without it the session is
+      fetched for every API call.
+    - Code in `events.signOut` no longer runs when the access token expires, only when the user logs out.
+
+4. Verify:
+
+    ```bash
+    npm run tsc && npm run lint && npm run prettier && npm run test && npm run build
+    ```
+
+    Then check against your backend: the subscriptions list and the metadata pages (searching, filtering, paging and
+    exporting), and what happens when the access token expires.

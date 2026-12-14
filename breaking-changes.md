@@ -1,5 +1,58 @@
 # Breaking Changes
 
+## orchestrator-ui-components 12.x
+
+Upgrading from `@orchestrator-ui/orchestrator-ui-components` 11.x to 12.x requires changes in apps based on this example. See
+[update-instructions.md](update-instructions.md) for the upgrade steps.
+
+Required versions:
+
+| Package / tool | Old       | New                    |
+| -------------- | --------- | ---------------------- |
+| `next`         | `^16.0.0` | `^16.4.5` (since 12.3) |
+
+Version 12.0 is a major version because the library repository switched to pnpm and now declares `react-hook-form` and
+`refractor` as its own dependencies. This needs no change in your app.
+
+Changes that require a change in your own code:
+
+- **`WfoStructuredSearchTable` and `WfoFilterBuilder` (12.1):** the `entityKind` prop is required. It sets the search paths
+  that the filter builder and the column filters use. `useBuildColumnFilter` takes the `entityKind` as its second argument.
+- **Subscriptions list column keys (12.1):** the columns `productName`, `tag`, `customerFullname` and `customerShortcode` are
+  now `product.name`, `product.tag`, `customer.fullname` and `customer.shortcode`, and the rows have the type
+  `SubscriptionSearchListItem`. Hidden columns that users stored are migrated once. To change the columns, use the
+  `getTableColumnConfig` prop of `WfoSubscriptionsListPage` (12.2).
+- **`getSubscriptionListSearch` (12.1):** the payload `columns` are GraphQL fields (`'product.name'`), not search paths
+  (`'subscription.product.name'`). `getGraphqlField` is removed.
+- **Removed exports (12.2):** `workflowFieldMapper`, `graphQlWorkflowListMapper`, `mapWorkflowDefinitionToWorkflowListItem`
+  and the `TaskListExportItem` type.
+- **`OPERATOR_MAP` (12.1):** the type is `Record<SearchOperator, OperatorDisplay>`, so indexing it with a plain string no
+  longer type checks.
+- **Deprecated (12.2):** `WfoProcessListActions` and `WfoViewDetailsButton` are still exported, but the library no longer uses
+  them. Use the new `WfoMenu`, `WfoMenuItem` and `WfoMenuSeparator` with the `renderRowActions` prop of the tables.
+
+Changes in behaviour:
+
+- **Expired access token (12.1):** on a REST 401 or a GraphQL `not_authenticated` error the user is sent to sign in again
+  (`signIn()`) instead of being signed out. `events.signOut` in your next-auth configuration no longer runs on an expired
+  token, only on Log out. More than 3 sign-ins within a minute signs the user out.
+- **Session (12.1):** the session is fetched once for all API calls and reused until shortly before
+  `session.accessTokenExpiresAt` (seconds since epoch). When the server sets `session.error`, `WfoAuth` shows a spinner and
+  signs in again. The `[...nextauth].ts` of this example sets `accessTokenExpiresAt`; check your own version.
+- **GraphQL search (12.1, 12.2):** the metadata products, product blocks, resource types, workflows and tasks pages use the
+  GraphQL search with the structured search table, like the subscriptions list. `version-compatibility.json` lists no new
+  minimum orchestrator-core version for this: check these pages against your backend.
+- **Row menu (12.2):** `WfoAdvancedTable` and `WfoStructuredSearchTable` show one `...` menu per row instead of the expand
+  icon column. "View details" is its first item.
+- **CSV exports (12.1, 12.3):** search list exports are named by the translated column labels. A value that starts with `=`,
+  `+`, `-`, `@`, a tab or a carriage return gets a leading `'`, and quotes inside a value are doubled.
+- **Start workflow links (12.3.1):** a link that pre-fills the form with `subscriptionId` or `productId` asks for
+  confirmation before the workflow or task is started.
+- **Form fields (12.1):** form fields use the form background colours of EUI, so enabled fields look different.
+- **Beta layouts (12.1):** setting the new optional `showBetaWorkflowLayoutToggle` in your `OrchestratorConfig` shows a toggle
+  for the new layouts of the start workflow and process detail pages. Nothing changes when it is not set.
+- **Translations (12.x):** no keys are removed. 35 keys are new: add them if you maintain a complete locale of your own.
+
 ## orchestrator-ui-components 11.x
 
 Upgrading from `@orchestrator-ui/orchestrator-ui-components` 10.x to 11.x requires changes in apps based on this example. See
