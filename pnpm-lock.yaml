@@ -200,8 +200,8 @@ importers:
         specifier: ^11.11.1
         version: 11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1)
       '@orchestrator-ui/orchestrator-ui-components':
-        specifier: 12.1.0
-        version: 12.1.0(f2fe5e0aa78311ea0c2d9599375f0271)
+        specifier: 12.3.1
+        version: 12.3.1(f2fe5e0aa78311ea0c2d9599375f0271)
       '@reduxjs/toolkit':
         specifier: ^2.9.0
         version: 2.13.0(react-redux@9.3.0(@types/react@18.3.31)(react@18.3.1)(redux@5.0.1))(react@18.3.1)
@@ -1214,11 +1214,11 @@ packages:
       react: ^18.0.0 || ^19.0.0
       react-dom: ^18.0.0 || ^19.0.0
 
-  '@orchestrator-ui/orchestrator-ui-components@12.1.0':
-    resolution: {integrity: sha512-IzGj2jTHSRXOd5XEqUcWOaqFQ3fhprX4MlLwKh18t7C+z20q+40CQ7HNuSCioBTDuON7VJrd5tLKZGmcgtJ9jQ==}
+  '@orchestrator-ui/orchestrator-ui-components@12.3.1':
+    resolution: {integrity: sha512-InzyhMG8M++xOSBZlqsu9ybG9DwUNiC/ejuURIqNvYk/stWB/0i1aSpUOGiifJFenORKXwOG66IuZRhTY0JGuA==}
     peerDependencies:
       '@elastic/eui': ^122.1.0
-      next: ^16.0.0
+      next: ^16.4.5
       react: ^18.3.1
       react-dom: ^18.3.1
 
@@ -2407,6 +2407,9 @@ packages:
 
   dompurify@3.4.15:
     resolution: {integrity: sha512-EUBjM+B+lkDE41iE82DDSCfkoPGfXx8IxFxPMjNzm/Uk4xDet77rTN9wqlxlVg71kK7XGuUMv6wUxJUwwv+Xyw==}
+
+  dompurify@3.5.1:
+    resolution: {integrity: sha512-9fRTM0QJhaSDzR2y4Ym59AW3J3wvNIsQrFQmDilCsExEA/Daks2t5UXh75tE38PB7v8S2/3+JP1UT89Zo9YvEg==}
 
   dunder-proto@1.0.1:
     resolution: {integrity: sha512-KIN/nDJBQRcXw0MLVhZE9iQHmG68qAVIBg9CqmUYjmQIhgij9U5MFvrqkUL5FbtyyzZuOeOt0zdeRe4UY7ct+A==}
@@ -5877,7 +5880,7 @@ snapshots:
       - supports-color
       - zod
 
-  '@orchestrator-ui/orchestrator-ui-components@12.1.0(f2fe5e0aa78311ea0c2d9599375f0271)':
+  '@orchestrator-ui/orchestrator-ui-components@12.3.1(f2fe5e0aa78311ea0c2d9599375f0271)':
     dependencies:
       '@elastic/eui': 122.1.0(@elastic/datemath@5.0.3(moment@2.31.0))(@elastic/eui-theme-borealis@8.1.0(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(@emotion/css@11.13.5(supports-color@8.1.1))(@emotion/react@11.14.0(@types/react@18.3.31)(react@18.3.1)(supports-color@8.1.1))(@types/react-dom@18.3.7(@types/react@18.3.31))(@types/react@18.3.31)(moment@2.31.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@6.0.3)
       '@emotion/css': 11.13.5(supports-color@8.1.1)
@@ -5888,6 +5891,7 @@ snapshots:
       '@tanstack/react-virtual': 3.14.19(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       cron-parser: 5.10.2
       cronstrue: 3.32.0
+      dompurify: 3.5.1
       graphql-request: 7.4.0(graphql@16.14.2)
       invariant: 2.2.4
       lodash: 4.18.1
@@ -6249,7 +6253,7 @@ snapshots:
 
   '@types/hast@3.0.5':
     dependencies:
-      '@types/unist': 2.0.11
+      '@types/unist': 3.0.3
 
   '@types/hoist-non-react-statics@3.3.7(@types/react@18.3.31)':
     dependencies:
@@ -6284,7 +6288,7 @@ snapshots:
 
   '@types/mdast@4.0.4':
     dependencies:
-      '@types/unist': 2.0.11
+      '@types/unist': 3.0.3
 
   '@types/ms@2.1.0': {}
 
@@ -6916,10 +6920,10 @@ snapshots:
 
   d3-scale@4.0.3:
     dependencies:
-      d3-array: 2.12.1
+      d3-array: 3.2.5
       d3-format: 2.0.0
       d3-interpolate: 3.0.1
-      d3-time: 2.1.1
+      d3-time: 3.1.1
       d3-time-format: 3.0.0
 
   d3-shape@2.1.0:
@@ -6940,7 +6944,7 @@ snapshots:
 
   d3-time@3.1.1:
     dependencies:
-      d3-array: 2.12.1
+      d3-array: 3.2.5
 
   d3-timer@3.0.2: {}
 
@@ -7033,6 +7037,10 @@ snapshots:
       csstype: 3.2.3
 
   dompurify@3.4.15:
+    optionalDependencies:
+      '@types/trusted-types': 2.0.7
+
+  dompurify@3.5.1:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
