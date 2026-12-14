@@ -1,5 +1,46 @@
 # Breaking Changes
 
+## orchestrator-ui-components 11.x
+
+Upgrading from `@orchestrator-ui/orchestrator-ui-components` 10.x to 11.x requires changes in apps based on this example. See
+[update-instructions.md](update-instructions.md) for the upgrade steps. The required versions of Node.js, `@elastic/eui`, `next`
+and `next-intl` are the same as for 10.x.
+
+Changes that require a change in your own code:
+
+- **Search (beta) page removed (11.0):** remove your `/search` page and the `Search` menu item that use `WfoSearch`.
+- **Removed exports (11.0):**
+    - Components: `WfoSearch`, `WfoSearchResults`, `WfoSearchResultItem`, `WfoSearchEmptyState`, `WfoSearchLoadingState`,
+      `WfoSearchMetadataHeader`, `WfoSearchPaginationInfo`, `WfoPathBreadcrumb`, `FilterGroup`, `WfoConditionRow` and its
+      selectors, `WfoValueControl`, `WfoAvailabilityCheck`, `WfoBackendUnavailable`.
+    - Search page utils such as `buildSearchParams`, `isFilterValid`, `getDetailUrl` and `ENTITY_TABS`.
+    - Hooks: `useSearchAvailability` and the `BackendFeatureStatus` type.
+    - RTK: `useLazySearchQuery`, `useSearchWithPaginationMutation`, `useCheckSearchAvailabilityQuery` and
+      `SearchPaginationPayload`.
+- **Search results use camelCase (11.0):** `MatchingField.highlight_indices` is now `highlightIndices` and
+  `SearchResult.matching_fields` is now `matchingFields`, which also changes `SubscriptionListItem.score`. `useSearchQuery` and
+  `useSearchExportMutation` return this shape. The `highlight_indices` prop of `WfoHighlightedText` is now `highlightIndices`.
+- **`WfoStructuredSearchTable` props (11.0):** `onShowMore` is removed. `pageIndex`, `onChangePage`, `onShowNextPage`,
+  `paginationMode` (`'offset'` or `'cursor'`) and `loadedPageCount` are required. The "Load more" button is replaced by
+  pagination.
+
+Changes in behaviour:
+
+- **GraphQL errors (11.0):** a GraphQL response with errors and no data (e.g. access denied) is now a query error instead of
+  successful `null` data. This also applies to your own endpoints that use the GraphQL base query: handle `error` where you
+  checked for `data === null`.
+- **GraphQL sign out (11.0):** a `not_authenticated` error that orchestrator-core returns with HTTP 200 now signs the user out.
+- **Subscriptions list (11.0):** the list uses the GraphQL `subscriptions` search instead of the REST search endpoint, and has
+  pagination instead of "Load more". `version-compatibility.json` lists no new minimum orchestrator-core version for this:
+  check the subscriptions list against your backend.
+- **Translations (11.0):** the `search.availability` keys, most `search.page` keys, `common.loadMore` and
+  `common.searchModalText` are removed. `main.processStatusBadge`, `common.totalRecords` and
+  `common.disabledInsufficientRights` are new: add them if you maintain a complete locale of your own.
+- **Labels and layout (11.0):** the "Scheduled tasks" metadata tab and menu item are renamed to "Schedules". The header badges
+  have a new layout and include a badge for failed workflows. The search info icon is removed from `WfoAdvancedTable`.
+- **Agent chat (11.0):** setting the new optional `orchestratorAgentUrl` in your `OrchestratorConfig` shows the WFO agent chat
+  popup on every page. Nothing changes when it is not set.
+
 ## orchestrator-ui-components 10.x (EUI 122, Next.js 16)
 
 Upgrading from `@orchestrator-ui/orchestrator-ui-components` 8.x to 10.x requires changes in apps based on this example. See

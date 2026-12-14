@@ -74,3 +74,37 @@ changes in behaviour.
 
     Type errors at this point usually come from your own code using removed exports or renamed EUI tokens; see
     [breaking-changes.md](breaking-changes.md).
+
+## Upgrading an app based on this example from 10.x to 11.x
+
+Version 11 of `@orchestrator-ui/orchestrator-ui-components` has the same peer dependencies as version 10, so no other packages
+need to be updated. If your app is still on 8.x, follow the steps above first. See [breaking-changes.md](breaking-changes.md)
+for the full list of changes.
+
+1. Install the component library with an explicit version:
+
+    ```bash
+    npm install @orchestrator-ui/orchestrator-ui-components@^11.0.0
+    ```
+
+    With pnpm use `pnpm add @orchestrator-ui/orchestrator-ui-components@^11.0.0`.
+
+2. Apply the code changes:
+
+    - Delete `pages/search.tsx`.
+    - In `pages/_app.tsx` remove the `Search` item from `addMenuItems`, and the `useRouter` and `WfoMenuItemLink` imports if
+      nothing else uses them.
+    - Rename `highlight_indices` to `highlightIndices` and `matching_fields` to `matchingFields` where you use search results
+      or `WfoHighlightedText`.
+    - If you use `WfoStructuredSearchTable` in your own pages, replace `onShowMore` with the pagination props `pageIndex`,
+      `onChangePage`, `onShowNextPage`, `paginationMode` and `loadedPageCount`.
+
+3. Verify:
+
+    ```bash
+    npm run tsc && npm run lint && npm run prettier && npm run test && npm run build
+    ```
+
+    Type errors at this point usually come from your own code using removed exports; see
+    [breaking-changes.md](breaking-changes.md). Then check the subscriptions list against your backend: searching, filtering,
+    paging and exporting.
