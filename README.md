@@ -29,6 +29,7 @@ Orchestrator backend (REST + GraphQL + optional WebSocket).
 - [Customization](#customization)
     - [Navigation & menu items](#navigation--menu-items)
     - [Branding (logo)](#branding-logo)
+    - [Design tokens](#design-tokens)
     - [Translations](#translations)
     - [Adding pages](#adding-pages)
 - [Scripts](#scripts)
@@ -231,6 +232,44 @@ Add, remove, or reorder entries here to shape your own navigation.
 to `<WfoPageTemplate getAppLogo={getAppLogo} />`. Replace its contents
 (or the neighbouring `styles.ts`) to swap in your own logo / wordmark.
 Static assets such as `favicon.png` live in `public/`.
+
+### Design tokens
+
+The library draws its look with `--wfo-*` CSS variables (design tokens).
+To change them, edit `styles/customtokens.css`. Set only the tokens you
+want to change. All other tokens keep the library values, also after a
+library upgrade.
+
+- **Import order.** `pages/_app.tsx` imports `../styles/customtokens.css`
+  after the library. Keep it last: the selectors are equal to the library's,
+  so the later import wins.
+- **Dark mode.** Set the dark value in both dark blocks: the
+  `@media (prefers-color-scheme: dark)` block and
+  `:root[data-wfo-color-mode='dark']`. Without a dark value, dark mode keeps
+  the library value.
+- **Token names.** See `src/tokens/generated/tokens.css` in the
+  `@orchestrator-ui/orchestrator-ui-components` package.
+- **Contrast.** Check your colors yourself (WCAG 2.2 AA, 4.5:1 for text).
+
+Do you have an EUI theme with your own `themeModifications`? Convert it
+once to start your file:
+
+1. Add a temporary line in `pages/_app.tsx`, next to where you pass the
+   theme modifications to `EuiProvider`:
+
+    ```tsx
+    import { mapThemeModificationsToTokenCss } from '@orchestrator-ui/orchestrator-ui-components';
+
+    console.log(mapThemeModificationsToTokenCss(yourThemeModifications));
+    ```
+
+2. Run the app and copy the output from the console into
+   `styles/customtokens.css`.
+3. Remove the temporary line. Edit the file by hand from now on.
+
+The function is deprecated and is removed after EUI is gone from the
+library. It skips values that equal the library defaults and lists keys that
+have no token. See the guide "Customize design tokens" in the library docs.
 
 ### Translations
 
