@@ -5,6 +5,7 @@ import { SessionProvider } from 'next-auth/react';
 import { NextAdapter } from 'next-query-params';
 import App, { AppContext, AppProps } from 'next/app';
 import Head from 'next/head';
+import { useRouter } from 'next/router';
 import { QueryParamProvider } from 'use-query-params';
 
 import {
@@ -23,6 +24,7 @@ import {
     WfoErrorMonitoring,
     WfoErrorMonitoringProvider,
     WfoLogoSpinner,
+    WfoMenuItemLink,
     WfoPageTemplate,
     WfoToastsList,
     emptyOrchestratorConfig,
@@ -31,24 +33,47 @@ import {
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { getInitialOrchestratorConfig } from '@/configuration';
+import { PATH_START } from '@/orchestrator-ui-components/src';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
 import '../font/inter.css';
 
 type AppOwnProps = { orchestratorConfig: OrchestratorConfig };
 
-// Add your own menu items here
-const addMenuItems = (
-    defaultMenuItems: EuiSideNavItemType<object>[],
-): EuiSideNavItemType<object>[] => [...defaultMenuItems];
+const PATH_REPORTS = '/reports';
 
 function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
     const { orchestratorConfig } = pageProps;
+    const router = useRouter();
     const [orchestratorLoadedConfig, setOrchestratorLoadedConfig] =
         useState<OrchestratorConfig | null>(null);
     const [colorMode, setColorMode] = useState<EuiThemeColorMode>(
         ColorModes.LIGHT,
     );
+
+    // WfoPageTemplate calls this with the default menu items, you
+    // can add, remove or reorder items.
+    const addMenuItems = (
+        defaultMenuItems: EuiSideNavItemType<object>[],
+    ): EuiSideNavItemType<object>[] => [
+        ...defaultMenuItems,
+        {
+            // `id` must be unique within the menu
+            id: 'reports',
+            // Label of the item. Not translated; use your translations if needed
+            name: 'Reports',
+            // Route of the page in pages/reports.tsx
+            href: PATH_REPORTS,
+            // `renderItem` controls how the item is drawn
+            renderItem: () => (
+                <WfoMenuItemLink
+                    path={PATH_REPORTS}
+                    translationString="REPORTS"
+                    isSelected={router.pathname === PATH_REPORTS}
+                />
+            ),
+        },
+    ];
 
     useEffect(() => {
         if (
