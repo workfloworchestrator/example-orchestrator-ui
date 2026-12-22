@@ -35,7 +35,7 @@ import {
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { getInitialOrchestratorConfig } from '@/configuration';
-
+import { subscriptionDetailOverride } from '@/configuration/subscriptionDetailOverrides';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
 import '../font/inter.css';
@@ -75,6 +75,7 @@ const summaryCardConfigurationOverride = (
 
 const orchestratorComponentOverride: OrchestratorComponentOverride = {
     startPage: { summaryCardConfigurationOverride },
+    subscriptionDetail: subscriptionDetailOverride,
 };
 
 function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
