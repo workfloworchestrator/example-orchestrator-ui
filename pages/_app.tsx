@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { ReactElement, useEffect, useState } from 'react';
 
 import _ from 'lodash';
 import { SessionProvider } from 'next-auth/react';
@@ -16,6 +16,7 @@ import {
 import {
     ColorModes,
     ConfirmationDialogContextWrapper,
+    OrchestratorComponentOverride,
     OrchestratorConfig,
     OrchestratorConfigProvider,
     StoreProvider,
@@ -26,6 +27,7 @@ import {
     WfoLogoSpinner,
     WfoMenuItemLink,
     WfoPageTemplate,
+    WfoSummaryCard,
     WfoToastsList,
     emptyOrchestratorConfig,
     wfoThemeModifications,
@@ -33,7 +35,7 @@ import {
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { getInitialOrchestratorConfig } from '@/configuration';
-import { PATH_START } from '@/orchestrator-ui-components/src';
+
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
 import '../font/inter.css';
@@ -41,6 +43,39 @@ import '../font/inter.css';
 type AppOwnProps = { orchestratorConfig: OrchestratorConfig };
 
 const PATH_REPORTS = '/reports';
+
+// Called by WfoStartPage with the default summary cards. The list you return
+// is what gets rendered: filter to remove cards, reorder to change the order
+// and append to add your own.
+const summaryCardConfigurationOverride = (
+    defaultCards: ReactElement[],
+): ReactElement[] => {
+    // 1. Remove a card. Every default card has a fixed `key`.
+    const cards = defaultCards.filter((card) => card.key !== 'products');
+
+    // 2. Add your own card. Give every card a unique `key`, because the key
+    //    identifies the card in the order saved in the browser.
+    const myCard = (
+        <WfoSummaryCard
+            key="myTeamCard"
+            headerTitle="My team"
+            headerValue={3}
+            listTitle="Open items"
+            listItems={[
+                // An item with a `url` renders as a link
+                { title: 'Review report', value: 2, url: PATH_REPORTS },
+                { title: 'Update product', value: 1 },
+            ]}
+        />
+    );
+
+    // 3. Put it first. Use [...cards, myCard] to put it last instead.
+    return [myCard, ...cards];
+};
+
+const orchestratorComponentOverride: OrchestratorComponentOverride = {
+    startPage: { summaryCardConfigurationOverride },
+};
 
 function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
     const { orchestratorConfig } = pageProps;
@@ -98,6 +133,9 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
             >
                 <StoreProvider
                     initialOrchestratorConfig={orchestratorLoadedConfig}
+                    orchestratorComponentOverride={
+                        orchestratorComponentOverride
+                    }
                 >
                     <SessionProvider session={pageProps.session}>
                         <WfoErrorMonitoringProvider
