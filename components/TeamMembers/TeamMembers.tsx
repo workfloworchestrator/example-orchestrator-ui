@@ -1,6 +1,9 @@
 import React from 'react';
 
-import { WfoSummaryCard } from '@orchestrator-ui/orchestrator-ui-components';
+import {
+    WfoSummaryCard,
+    useWfoSession,
+} from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useGetTeamMembersQuery } from '@/configuration/customApis';
 
@@ -14,9 +17,18 @@ export const TeamMembers = () => {
     // The hook returns the usual RTK Query state
     const { data, isLoading, isFetching } = useGetTeamMembersQuery();
 
+    // Hooks exported by the library can be used directly. `useWfoSession`
+    // returns the session of the logged in user, which is also what the
+    // library's own start page uses to show the user name. The name is not
+    // available when authentication is disabled (`OAUTH2_ACTIVE=false`).
+    // Other hooks include useGetSubscriptionListQuery, useGetSubscriptionDetailQuery
+    // and useGetTasksQuery for example.
+    const { session } = useWfoSession();
+    const username = session?.user?.name;
+
     return (
         <WfoSummaryCard
-            headerTitle="My team"
+            headerTitle={username ? `Team of ${username}` : 'My team'}
             headerValue={data?.length ?? 0}
             listTitle="Members"
             listItems={(data ?? []).map(({ name, role }) => ({
