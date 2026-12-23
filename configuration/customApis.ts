@@ -17,15 +17,38 @@ export const customApis: CustomApiConfig[] = [
 
 type TeamMember = { id: string; name: string; role: string };
 
+// Sample data returned when the custom api can't be reached. This keeps the
+// example working without a service running on localhost:8081.
+const fallbackTeamMembers: TeamMember[] = [
+    { id: '1', name: 'Alice', role: 'Network engineer' },
+    { id: '2', name: 'Bob', role: 'Operator' },
+];
+
 // 2. Add an endpoint to the shared orchestrator API with `injectEndpoints`.
 //    The endpoint comes with a generated hook and shares the caching of the
 //    built-in endpoints.
 const teamApi = orchestratorApi.injectEndpoints({
     endpoints: (build) => ({
         getTeamMembers: build.query<TeamMember[], void>({
-            // Relative to the `apiBaseUrl` of the custom api:
-            // http://localhost:8081/api/members
-            query: () => ({ url: '/members' }),
+            // `queryFn` instead of `query` gives control over the result.
+            // We yse that to return results even without a running backend
+            queryFn: async (_arg, _api, _extraOptions, baseQuery) => {
+                // Relative to the `apiBaseUrl` of the custom api:
+                // http://localhost:8081/api/members
+                // `baseQuery` uses the `extraOptions` below.
+                const result = await baseQuery({ url: '/members' });
+
+                if (result.error) {
+                    // Not reachable (or an error response): use sample data
+                    console.warn(
+                        'Team api not available, using fallback data',
+                        result.error,
+                    );
+                    return { data: fallbackTeamMembers };
+                }
+
+                return { data: result.data as TeamMember[] };
+            },
             extraOptions: {
                 // A plain REST call. The other option is
                 // `BaseQueryTypes.graphql`, which is also the default.

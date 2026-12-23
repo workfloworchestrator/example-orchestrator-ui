@@ -27,14 +27,15 @@ import {
     WfoLogoSpinner,
     WfoMenuItemLink,
     WfoPageTemplate,
-    WfoSummaryCard,
     WfoToastsList,
     emptyOrchestratorConfig,
     wfoThemeModifications,
 } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
+import { TeamMembers } from '@/components/TeamMembers/TeamMembers';
 import { getInitialOrchestratorConfig } from '@/configuration';
+import { customApis } from '@/configuration/customApis';
 import { subscriptionDetailOverride } from '@/configuration/subscriptionDetailOverrides';
 import { TranslationsProvider } from '@/translations/translationsProvider';
 
@@ -53,21 +54,11 @@ const summaryCardConfigurationOverride = (
     // 1. Remove a card. Every default card has a fixed `key`.
     const cards = defaultCards.filter((card) => card.key !== 'products');
 
-    // 2. Add your own card. Give every card a unique `key`, because the key
-    //    identifies the card in the order saved in the browser.
-    const myCard = (
-        <WfoSummaryCard
-            key="myTeamCard"
-            headerTitle="My team"
-            headerValue={3}
-            listTitle="Open items"
-            listItems={[
-                // An item with a `url` renders as a link
-                { title: 'Review report', value: 2, url: PATH_REPORTS },
-                { title: 'Update product', value: 1 },
-            ]}
-        />
-    );
+    // 2. Add your own card. A card is a component, so it can fetch its own
+    //    data, see components/TeamMembers/TeamMembers.tsx. Give every card a
+    //    unique `key`, because the key identifies the card in the order saved
+    //    in the browser.
+    const myCard = <TeamMembers key="myTeamCard" />;
 
     // 3. Put it first. Use [...cards, myCard] to put it last instead.
     return [myCard, ...cards];
@@ -137,6 +128,7 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
                     orchestratorComponentOverride={
                         orchestratorComponentOverride
                     }
+                    customApis={customApis}
                 >
                     <SessionProvider session={pageProps.session}>
                         <WfoErrorMonitoringProvider

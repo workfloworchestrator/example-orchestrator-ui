@@ -1,27 +1,33 @@
 import React from 'react';
 
-import { EuiText } from '@elastic/eui';
+import { WfoSummaryCard } from '@orchestrator-ui/orchestrator-ui-components';
 
 import { useGetTeamMembersQuery } from '@/configuration/customApis';
 
-// Example component that uses the endpoint of the custom api defined in
-// `configuration/customApis.ts`. It is not used on a page yet; render it in a
-// page, for example `pages/reports.tsx`, once the url of the custom api points
-// to a running service.
+// Summary card that shows the team members from the custom api defined in
+// `configuration/customApis.ts`. It is added to the start page in
+// `pages/_app.tsx` with `summaryCardConfigurationOverride`.
+//
+// A card is a component of its own, so it can fetch its data. The default
+// cards of the library work the same way.
 export const TeamMembers = () => {
     // The hook returns the usual RTK Query state
-    const { data, isLoading, isError } = useGetTeamMembersQuery();
-
-    if (isLoading) return <EuiText>Loading...</EuiText>;
-    if (isError || !data) return <EuiText>Could not load the team</EuiText>;
+    const { data, isLoading, isFetching } = useGetTeamMembersQuery();
 
     return (
-        <ul>
-            {data.map(({ id, name, role }) => (
-                <li key={id}>
-                    {name} ({role})
-                </li>
-            ))}
-        </ul>
+        <WfoSummaryCard
+            headerTitle="My team"
+            headerValue={data?.length ?? 0}
+            color="success"
+            listTitle="Members"
+            listItems={(data ?? []).map(({ name, role }) => ({
+                title: name,
+                value: role,
+            }))}
+            // Shows placeholders on the first load, and a small spinner when
+            // reloading while data is on screen
+            isLoading={isLoading}
+            isFetching={isFetching}
+        />
     );
 };
