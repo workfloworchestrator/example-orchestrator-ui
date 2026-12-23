@@ -35,6 +35,7 @@ import {
 import { getAppLogo } from '@/components/AppLogo/AppLogo';
 import { TeamMembers } from '@/components/TeamMembers/TeamMembers';
 import { getInitialOrchestratorConfig } from '@/configuration';
+import { componentMatcherExtender } from '@/configuration/componentMatchers';
 import { customApis } from '@/configuration/customApis';
 import { subscriptionDetailOverride } from '@/configuration/subscriptionDetailOverrides';
 import { TranslationsProvider } from '@/translations/translationsProvider';
@@ -129,6 +130,7 @@ function CustomApp({ Component, pageProps }: AppProps & AppOwnProps) {
                         orchestratorComponentOverride
                     }
                     customApis={customApis}
+                    componentMatcherExtender={componentMatcherExtender}
                 >
                     <SessionProvider session={pageProps.session}>
                         <WfoErrorMonitoringProvider
