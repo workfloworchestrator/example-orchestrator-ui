@@ -23,7 +23,7 @@ import {
 const valueOverrides: ValueOverrideConfiguration = {
     // Show a subscription id as a link to that subscription
     portMode: (fieldValue): ReactNode => {
-        console.log('fieldValue', fieldValue);
+        console.warn(fieldValue);
         return <div>PORTMODE OVERRIDE</div>;
     },
 

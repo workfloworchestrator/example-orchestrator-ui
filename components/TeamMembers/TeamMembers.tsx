@@ -18,7 +18,6 @@ export const TeamMembers = () => {
         <WfoSummaryCard
             headerTitle="My team"
             headerValue={data?.length ?? 0}
-            color="success"
             listTitle="Members"
             listItems={(data ?? []).map(({ name, role }) => ({
                 title: name,
